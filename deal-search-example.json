@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "75-inch 120Hz TV, $500–$1,000",
+  "enabled": true,
+  "match": {
+    "product_type": "television",
+    "attributes": {
+      "screen_size_inches": {"equals": 75},
+      "refresh_rate_hz": {"min": 120},
+      "display_technology": {"any_of": ["mini_led", "oled"]}
+    },
+    "price": {"currency": "USD", "min": 500, "max": 1000}
+  }
+}

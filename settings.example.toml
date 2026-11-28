@@ -1,0 +1,45 @@
+# Copy to settings.toml and edit locally. Do not commit settings.toml.
+
+[app]
+host = "127.0.0.1"
+port = 8767
+timezone = "America/New_York" # Uses this Mac's timezone when left as "local".
+data_dir = "~/Library/Application Support/BillsDashboard"
+initial_backfill_days = 60
+gmail_enabled = true
+
+[[gmail_accounts]]
+key = "personal"
+label = "Personal"
+email = ""
+
+[[gmail_accounts]]
+key = "other"
+label = "Other"
+email = ""
+
+[[gmail_accounts]]
+key = "third"
+label = "Third"
+email = ""
+
+[detection]
+offer_allowlist = [] # Example: ["offers@example.com", "shop.example"]
+
+[reminders]
+days_before = [7, 2, 0]
+repeat_overdue_daily = true
+macos_notifications_enabled = false
+
+[schedule]
+times = ["09:00", "15:00"]
+enabled = false
+
+[jev]
+enabled = false
+
+[database]
+host = "/tmp"
+port = 5432
+name = "bills_dashboard"
+user = "billsdashboard"

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bills Dashboard Deal Search",
+  "type": "object",
+  "required": ["schema_version", "name", "match"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"type": "string", "minLength": 1, "maxLength": 100},
+    "enabled": {"type": "boolean", "default": true},
+    "match": {
+      "type": "object",
+      "required": ["product_type", "price"],
+      "properties": {
+        "product_type": {"enum": ["television", "any"]},
+        "attributes": {"type": "object"},
+        "price": {
+          "type": "object",
+          "required": ["currency", "min", "max"],
+          "properties": {
+            "currency": {"const": "USD"},
+            "min": {"type": "number", "minimum": 0},
+            "max": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}
