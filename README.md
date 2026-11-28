@@ -1,44 +1,79 @@
+<div align="center">
+
 # Bat Dashboard
 
-A local-first dashboard for bills, notices, purchases, Slickdeals alerts and reusable email lookouts. It uses React, Python/FastAPI and PostgreSQL. This snapshot comes from a working personal installation; a fresh installation has not yet been independently verified.
+**Keep the important things in view.**
 
-## Features
+A local-first home for bills, inbox notices, deals and the emails you don't want to miss.
 
-- Connect up to three Gmail accounts using individual App Passwords. The scanner opens mail read-only; an App Password itself grants broader account access.
-- Find possible bills and payment confirmations, review uncertain results, mark bills paid, dismiss non-bills and remember AutoPay patterns. A scheduled AutoPay is not proof of payment. Feedback helps identify future patterns; verify important information with the original provider.
-- Run **Deep scan: last 15 days** on demand. It checks connected accounts with existing bill detection and leaves the regular schedule unchanged. This scan does not run Email Lookout profiles.
-- Save Email Lookout definitions separately from Slickdeals searches. A deal-search JSON schema and example are included. Open source messages in Gmail after signing into the appropriate account.
-- Optionally use local Ollama and TypeSafe Jev for uncertain cases. When Jev is enabled, selected summaries or excerpts may be sent to Jev. Credentials are stored in the Mac Keychain.
+[Get started](docs/SETUP.md) · [How it works](#how-it-works) · [Privacy & security](#privacy-and-security) · [Troubleshooting](docs/SETUP.md#troubleshooting)
 
-## Requirements
+![Illustrated Bat Dashboard preview using fictional data](docs/images/overview.svg)
 
-macOS, Python 3.11+ (3.12 recommended), Node.js and npm, and a running local PostgreSQL installation. The app does not install PostgreSQL or create the database or role. Gmail App Passwords require Google account 2-Step Verification; no Google Cloud project is required for this connection. Ollama and Jev are optional.
+</div>
 
-## Setup on another Mac
+> **Project status:** This repository is a snapshot of a working personal Mac installation. A clean setup on another machine has not yet been independently verified. Email classification and payment matching are fallible; verify important bills with the provider.
 
-1. Clone the repository. Install and start PostgreSQL, and create a database and role that can connect and create tables. Copy `settings.example.toml` to `settings.toml` and adjust its database name, user, socket and port to match your installation. The app connects without specifying a database password; configure local PostgreSQL authentication accordingly.
-2. Check the app timezone and other settings. Keep `settings.toml` private and out of Git.
-3. Run `./start-local.sh`. It creates a virtual environment, installs dependencies, builds the frontend and starts the backend. Open `http://127.0.0.1:8767` on that Mac. Keep the terminal running or configure a separate service for the web process.
-4. In **Settings → Gmail accounts**, save the addresses. Create a Google App Password for each account in Google Account security, then enter it in that account's field on the host Mac and connect. Never commit passwords or post them in chat. They are saved in Keychain.
-5. Run a scan and inspect its results. The default lookback is 60 days; the manual deep scan rechecks 15 days. Results are email-derived estimates, not a bank ledger.
-6. For scheduled macOS jobs, run `.venv/bin/python install_schedule.py install`. Bill scans are scheduled for 9 AM and 3 PM in the Mac's local timezone. A separate hourly job checks whether a deal scan is enabled and due. The Mac and user session must be available. Use `uninstall` to remove the schedules.
+## Your inbox has a lot going on
 
-Initial setup and background scheduling need independent testing on a new Mac. Back up PostgreSQL with `pg_dump` and protect the backup as personal data.
+Bat Dashboard brings useful signals into one place. Connect up to three Gmail accounts, review possible bills, track AutoPay and payment confirmations, and create lookouts for the messages that matter to you.
 
-## Optional local HTTPS
+| Feature | What it helps with |
+| --- | --- |
+| **Bills & notices** | See possible bills, due dates, amounts, payment confirmations and items needing review. |
+| **AutoPay & feedback** | Flag AutoPay, mark a bill paid or dismiss a non-bill. Feedback patterns can inform later scans. AutoPay alone does not confirm payment. |
+| **15-day deep scan** | Recheck the last 15 days across connected inboxes without changing the regular schedule. It uses the existing bill rules and does not run Email Lookout profiles. |
+| **Email Lookout** | Save reusable named searches for messages you want to find, beyond bills. |
+| **Deals** | Keep a separate lookout for Slickdeals alerts, with a structured JSON example. |
+| **Optional AI** | Use local Ollama and, if enabled, bounded TypeSafe Jev assistance for uncertain cases. |
 
-The included HTTPS gateway uses a locally generated CA and HTTP Basic authentication. Set `BAT_DASHBOARD_USER` when starting the gateway (default `dashboard`). Run `.venv/bin/python setup_https.py YOUR_LOCAL_IPV4` and choose a password, start the backend on loopback, then run `.venv/bin/python -m backend.secure_proxy` with the same username environment variable. The gateway listens on port 8768. Trust only the CA certificate on devices that need access; keep private keys on the host. The certificate is tied to the IP supplied during setup.
+## How it works
 
-The gateway is not a complete security audit. Any backend HTTP port reachable on the network can bypass it. Bind the backend to `127.0.0.1` and verify it is not directly reachable from another device before relying on gateway authentication. Do not expose the service to the public internet without further hardening.
+![Diagram of the flow from Gmail to local scanning, PostgreSQL and the dashboard](docs/images/how-it-works.svg)
 
-## Data and limitations
+Gmail messages are read by the scanner on your Mac. Extracted information and feedback are stored in PostgreSQL. The dashboard presents items for review and links back to source emails in Gmail. If Jev is enabled, selected summaries or excerpts may be sent to that service.
 
-Extracted message details and feedback are stored in PostgreSQL. Gmail and Jev credentials are stored in Keychain. AI decisions can be wrong, and a scan cannot guarantee every bill was found. Some statements contain no amount or due date and need review. Disconnect accounts in Settings or revoke their App Passwords in Google Account security. Never commit personal mail, real account settings, database backups, certificates, keys or credentials. Use synthetic examples when contributing.
+## Get started
 
-## Source
+You need a Mac, Python 3.11 or newer, Node.js and npm, a local PostgreSQL database, and a Google App Password for each Gmail account. **You do not need a Google Cloud project for the App Password connection.** Ollama and Jev are optional.
 
-- `backend/`: scanning, classification, feedback, PostgreSQL and optional HTTPS gateway.
-- `src/`: React interface.
-- `settings.example.toml`: configuration template.
-- `deal-search.schema.json` and `deal-search-example.json`: structured deal-search example.
-- `install_schedule.py` and `setup_https.py`: macOS schedule and optional local TLS setup.
+```bash
+git clone https://github.com/daisbrown/bat-dashboard.git
+cd bat-dashboard
+cp settings.example.toml settings.toml
+```
+
+Create and configure the PostgreSQL database as described in the guide, then start the app:
+
+```bash
+./start-local.sh
+```
+
+Open [http://127.0.0.1:8767](http://127.0.0.1:8767) on the Mac running the app. The terminal must stay open unless you set up a separate web service.
+
+**[Follow the complete build and setup guide →](docs/SETUP.md)**
+
+The guide walks through PostgreSQL, Gmail App Passwords, your first scan, scheduling, optional AI and local HTTPS. It also explains what to check if something does not work.
+
+## Privacy and security
+
+- Gmail App Passwords and the optional Jev key are stored in the host Mac's Keychain. The scanner opens mail read-only, although an App Password grants broader account access.
+- Parsed email details and feedback are stored in PostgreSQL. Treat database backups as sensitive.
+- The optional HTTPS gateway uses a local CA and HTTP Basic authentication. A backend HTTP port reachable on the LAN can bypass the gateway; bind the backend to loopback before relying on gateway authentication.
+- Never commit personal mail, account settings, database backups, App Passwords, API keys, certificates or private keys. Use fictional data in examples.
+- A scan cannot guarantee it finds every bill. AutoPay is not proof of a completed payment. Some statements do not include an amount or due date and need review.
+
+See the [security and HTTPS notes](docs/SETUP.md#optional-https-for-your-local-network) before exposing the app beyond the host Mac. This project has not had a complete security audit and is not ready for public internet exposure without further hardening.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | React dashboard |
+| `backend/` | Gmail scanning, classification, feedback, PostgreSQL and HTTPS gateway |
+| `settings.example.toml` | Safe starting configuration |
+| `deal-search.schema.json` | Deal-search JSON schema; see `deal-search-example.json` for an example |
+| `install_schedule.py` | macOS scan schedules |
+| `setup_https.py` | Optional local certificate setup |
+
+Built for personal use, with room to fork, experiment and improve.
