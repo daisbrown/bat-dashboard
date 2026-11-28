@@ -65,6 +65,10 @@ The guide walks through PostgreSQL, Gmail App Passwords, your first scan, schedu
 
 See the [security and HTTPS notes](docs/SETUP.md#optional-https-for-your-local-network) before exposing the app beyond the host Mac. This project has not had a complete security audit and is not ready for public internet exposure without further hardening.
 
+## For Claude, Codex and other coding agents
+
+Start with [AGENTS.md](AGENTS.md) for a concise project handoff, requirements, local run instructions, privacy boundaries and verification commands. Claude can also use [CLAUDE.md](CLAUDE.md). The application can run locally on a Mac; Gmail and optional Jev still require network access.
+
 ## Repository map
 
 | Path | Purpose |
