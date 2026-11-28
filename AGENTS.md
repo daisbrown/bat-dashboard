@@ -4,7 +4,7 @@ Read this file first, then read [README.md](README.md) and [docs/SETUP.md](docs/
 
 ## Project in one minute
 
-Bat Dashboard is a local-first personal dashboard for Gmail-derived bills, payment notices, purchases, Slickdeals and named Email Lookouts. The intended host is a Mac. The interface is React/Vite; the API is Python/FastAPI; records and feedback are stored in PostgreSQL. Gmail App Passwords and the optional Jev API key are stored in the host Keychain. This public repository is a snapshot of a working personal installation; a clean install elsewhere has not been independently verified.
+Bat Dashboard is a local-first personal dashboard for Gmail-derived bills, payment notices, purchases, Slickdeals and named Email Lookouts. The intended host is a Mac. The interface is React/Vite; the API is Python/FastAPI; records and feedback are stored in PostgreSQL. Gmail App Passwords and the optional Jev API key are stored in the host Keychain. A fresh clone was built and started against an isolated PostgreSQL database on a Mac; setup on a separate factory-fresh Mac and live integrations remain unverified.
 
 The application can run locally without a cloud deployment or Google Cloud project. Gmail connections require network access and a separate Google App Password for each connected account. Ollama is optional and runs locally; TypeSafe Jev is optional and sends selected summaries or excerpts to an external service when enabled. Do not claim the app is fully offline if Gmail or Jev is in use.
 

@@ -12,7 +12,7 @@ A local-first home for bills, inbox notices, deals and the emails you don't want
 
 </div>
 
-> **Project status:** This repository is a snapshot of a working personal Mac installation. A clean setup on another machine has not yet been independently verified. Email classification and payment matching are fallible; verify important bills with the provider.
+> **Project status:** A fresh clone was built and started on a Mac with an isolated PostgreSQL database. Setup on a separate factory-fresh Mac, Gmail sign-in and scheduled jobs still need verification. Email classification and payment matching are fallible; verify important bills with the provider.
 
 ## Your inbox has a lot going on
 

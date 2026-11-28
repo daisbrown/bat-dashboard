@@ -1,6 +1,6 @@
 # Build and setup guide
 
-This guide explains how to set up Bat Dashboard on a Mac. It describes the current code and the working personal installation; **a clean installation on a second machine has not yet been verified**. Commands assume a local PostgreSQL setup. Your PostgreSQL installation and authentication may differ.
+This guide explains how to set up Bat Dashboard on a Mac. A fresh GitHub clone was built and started on a Mac against a newly created, isolated PostgreSQL database. That test used existing system prerequisites, not a second factory-fresh Mac; Gmail sign-in, live scans, HTTPS and actual LaunchAgent scheduling were not tested in that isolated setup. Commands assume a local PostgreSQL setup. Your PostgreSQL installation and authentication may differ.
 
 ## 1. Install the prerequisites
 
@@ -52,6 +52,7 @@ From the project directory:
 The script creates `.venv`, installs Python dependencies, installs frontend dependencies if needed, builds the UI, and starts the application. Open [http://127.0.0.1:8767](http://127.0.0.1:8767) on that Mac. Leave the terminal open while using the app. To stop it, press **Control-C** in that terminal.
 
 For frontend development, `npm run dev` starts Vite; `npm run build` produces the production frontend. The backend and its database must also be available for live app functions.
+The Vite development proxy targets the default backend at `127.0.0.1:8767`; if you change the backend port, update `vite.config.js` to match.
 
 ## 5. Connect Gmail — repeat for each account
 
@@ -72,6 +73,8 @@ Use **Not a bill**, **Mark paid** and **Remember AutoPay** when applicable. Feed
 ## 7. Optional: scheduled scans
 
 After the app has started successfully at least once, install the macOS LaunchAgents:
+
+These commands use fixed LaunchAgent names and will replace an existing Bat Dashboard schedule for the same macOS user. Do not run them on a Mac where another installation's schedule must be preserved.
 
 ```bash
 .venv/bin/python install_schedule.py install

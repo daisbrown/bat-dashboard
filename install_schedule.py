@@ -11,12 +11,14 @@ PLIST = Path.home() / "Library" / "LaunchAgents" / "com.local.billsdashboard.sca
 LABEL = "com.local.billsdashboard.scan"
 DEAL_PLIST = Path.home() / "Library" / "LaunchAgents" / "com.local.billsdashboard.deals.plist"
 DEAL_LABEL = "com.local.billsdashboard.deals"
+LOG_DIR = Path.home() / "Library" / "Application Support" / "BillsDashboard"
 
 
 def install():
     if not PYTHON.exists():
         raise SystemExit("Run start-local.sh once first so the local Python environment is ready.")
     PLIST.parent.mkdir(parents=True, exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
     payload = {
         "Label": LABEL,
         "ProgramArguments": [str(PYTHON), "-m", "backend.scan"],
@@ -52,6 +54,7 @@ def install():
 def uninstall():
     uid = subprocess.check_output(["id", "-u"], text=True).strip()
     subprocess.run(["launchctl", "bootout", f"gui/{uid}", str(PLIST)], check=False)
+    subprocess.run(["launchctl", "bootout", f"gui/{uid}", str(DEAL_PLIST)], check=False)
     DEAL_PLIST.unlink(missing_ok=True)
     PLIST.unlink(missing_ok=True)
     print("Removed the Bills Dashboard schedules.")
